@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eng. Haven — North Coast | Global Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080b0f;
+      --card: #11161e;
+      --card-2: #171f2b;
+      --gold: #d6b25e;
+      --gold-soft: rgba(214, 178, 94, 0.14);
+      --sea: #38bdf8;
+      --border: rgba(214, 178, 94, 0.25);
+      --text: #f5f7fa;
+      --muted: #9aa5b4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.13), transparent 42%),
+        radial-gradient(circle at 88% 4%, rgba(214, 178, 94, 0.15), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 11, 15, 0.9);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar {
+      max-width: 1320px; margin: 0 auto; padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .badge {
+      font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 1.5px;
+      color: var(--bg); background: linear-gradient(135deg, var(--gold), #f3dc9b);
+      padding: 8px 14px; border-radius: 12px; font-size: 0.95rem;
+    }
+    .brand h1 { font-family: 'Cinzel', serif; font-size: clamp(1.05rem, 2.2vw, 1.5rem); color: var(--gold); }
+    .brand p { font-size: 0.78rem; color: var(--muted); }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 12px; border-radius: 10px; font-family: inherit; font-size: 0.84rem; cursor: pointer;
+    }
+    .btn:hover, .btn.primary { background: var(--gold); color: var(--bg); border-color: var(--gold); font-weight: 700; }
+    .hero {
+      max-width: 1320px; margin: 20px auto 12px; padding: 26px 22px; border-radius: 22px;
+      background: linear-gradient(135deg, rgba(214,178,94,0.14), rgba(17,22,30,0.96));
+      border: 1px solid var(--border);
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: center;
+    }
+    .hero h2 { font-size: clamp(1.5rem, 3.2vw, 2.25rem); margin-bottom: 6px; }
+    .hero h2 span { color: var(--gold); }
+    .hero p { color: var(--muted); font-size: 0.95rem; }
+    .search-box { display: flex; flex-direction: column; gap: 10px; }
+    .search-box input {
+      width: 100%; padding: 12px 15px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-family: inherit; font-size: 0.94rem; outline: none;
+    }
+    .stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.84rem; color: var(--gold); }
+    .cats-wrap {
+      position: sticky; top: 68px; z-index: 30;
+      background: rgba(8, 11, 15, 0.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .cats { max-width: 1320px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 8px; overflow-x: auto; }
+    .cat-btn {
+      white-space: nowrap; border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      padding: 7px 14px; border-radius: 999px; font-family: inherit; font-size: 0.84rem; cursor: pointer;
+    }
+    .cat-btn.active { background: var(--gold); color: var(--bg); font-weight: 700; border-color: var(--gold); }
+    main { max-width: 1320px; margin: 22px auto 50px; padding: 0 20px; }
+    .section { margin-bottom: 40px; }
+    .section-head {
+      display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 16px;
+    }
+    .section-head h3 { font-size: 1.32rem; color: var(--gold); }
+    .section-head span { font-size: 0.84rem; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 16px; }
+    .item {
+      background: linear-gradient(180deg, var(--card-2), var(--card));
+      border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; overflow: hidden;
+      display: flex; flex-direction: column; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .item:hover { transform: translateY(-3px); border-color: var(--border); }
+    .thumb { width: 100%; height: 175px; object-fit: cover; background: #0d1219; display: block; }
+    .item-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: space-between; }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .item-title { font-size: 1.02rem; font-weight: 700; }
+    .item-sub { display: block; font-size: 0.77rem; color: var(--muted); font-weight: 400; }
+    .price {
+      background: var(--gold-soft); color: var(--gold); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 10px; font-weight: 700; font-size: 0.84rem; white-space: nowrap;
+    }
+    .desc { font-size: 0.85rem; color: var(--muted); }
+    .meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .tag { font-size: 0.72rem; color: var(--gold); background: rgba(214,178,94,0.1); padding: 2px 9px; border-radius: 999px; }
+    .origin { font-size: 0.72rem; color: var(--sea); background: rgba(56,189,248,0.1); padding: 2px 9px; border-radius: 999px; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 540px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    }
+    .modal img { width: 100%; height: 220px; object-fit: cover; }
+    .modal-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .opt-box { background: var(--bg); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 12px; font-size: 0.86rem; color: var(--muted); }
+    .opt-box strong { color: var(--gold); display: block; margin-bottom: 4px; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 4px; }
+    footer {
+      max-width: 1320px; margin: 0 auto 40px; padding: 24px 20px;
+      color: var(--muted); border-top: 1px solid var(--border); font-size: 0.88rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;
+    }
+    footer strong { color: var(--gold); display: block; margin-bottom: 4px; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    @media print {
+      header, .cats-wrap, .actions, .search-box, .modal-backdrop { display: none !important; }
+      body { background: #fff; color: #111; }
+      .item { border: 1px solid #ddd; background: #fff; color: #111; break-inside: avoid; cursor: default; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="badge">ENG</div>
+        <div>
+          <h1 id="brandTitle">Eng. Haven — North Coast</h1>
+          <p id="brandSub">منيو عالمي للمشروبات والأكل • الساحل الشمالي</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="langBtn" onclick="toggleLang()">EN</button>
+        <button class="btn" id="currencyBtn" onclick="toggleCurrency()">EGP</button>
+        <button class="btn" id="printBtn" onclick="window.print()">طباعة</button>
+        <button class="btn primary" id="shareBtn" onclick="shareMenu()">مشاركة</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h2 id="heroTitle">تجربة <span>Eng. Haven</span> على البحر</h2>
+      <p id="heroDesc">قائمة ضخمة تضم قهوة العالم، الماتشا، الشاي الدولي، الموكتيلات، السموذي، الفطار الساحلي، الساندوتشات، الباستا، البيتزا، السي فود، والحلويات — اضغط على أي صنف لعرض الإضافات والتفاصيل.</p>
+    </div>
+    <div class="search-box">
+      <input id="searchInput" type="search" oninput="renderMenu()" />
+      <div class="stats" id="statsText"></div>
+    </div>
+  </section>
+
+  <div class="cats-wrap"><div class="cats" id="catsBar"></div></div>
+  <main id="menuContainer"></main>
+
+  <footer>
+    <div>
+      <strong id="fHoursTitle">مواعيد العمل</strong>
+      <span id="fHoursVal">يومياً من 8:00 ص إلى 2:00 ص (موسم الساحل الشمالي)</span>
+    </div>
+    <div>
+      <strong id="fLocTitle">الموقع</strong>
+      <span id="fLocVal">الساحل الشمالي — طريق الإسكندرية مطروح</span>
+    </div>
+    <div>
+      <strong id="fOrderTitle">الطلب والحجز</strong>
+      <a id="waLink" href="https://wa.me/201000000000" target="_blank" rel="noopener" style="color:var(--sea);text-decoration:none;">واتساب مباشر (عدّل الرقم في الكود)</a>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <img id="mImg" src="" alt="" />
+      <div class="modal-body">
+        <div class="item-top">
+          <div class="item-title" id="mTitle"></div>
+          <span class="price" id="mPrice"></span>
+        </div>
+        <p class="desc" id="mDesc"></p>
+        <div class="opt-box" id="mOpts"></div>
+        <div class="modal-actions">
+          <button class="btn" onclick="closeModal()">إغلاق</button>
+          <a class="btn primary" id="mWaBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none;">اطلب عبر واتساب</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const USD_RATE = 50; // حدّث سعر الصرف حسب السوق
+    const WA_NUMBER = "201000000000"; // ضع رقم واتساب الكافيه بصيغة دولية بدون +
+    const FALLBACK_IMG = "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=75";
+
+    let currency = "EGP";
+    let lang = "ar";
+    let activeCat = "all";
+
+    const UI = {
+      ar: {
+        dir: "rtl",
+        brandSub: "منيو عالمي للمشروبات والأكل • الساحل الشمالي",
+        langBtn: "EN",
+        print: "طباعة",
+        share: "مشاركة",
+        heroTitle: 'تجربة <span>Eng. Haven</span> على البحر',
+        heroDesc: "قائمة ضخمة تضم قهوة العالم، الماتشا، الشاي الدولي، الموكتيلات، السموذي، الفطار الساحلي، الساندوتشات، الباستا، البيتزا، السي فود، والحلويات — اضغط على أي صنف لعرض الإضافات والتفاصيل.",
+        searchPh: "ابحث بالاسم أو البلد أو المكون (مثال: فيتنامي، ماتشا، سيفود، وافل)...",
+        all: "الكل",
+        stats: (n, c) => `الأصناف الظاهرة: ${n} صنف • العملة: ${c}`,
+        empty: "لا توجد نتائج مطابقة لبحثك.",
+        fHoursTitle: "مواعيد العمل",
+        fHoursVal: "يومياً من 8:00 ص إلى 2:00 ص (موسم الساحل الشمالي)",
+        fLocTitle: "الموقع",
+        fLocVal: "الساحل الشمالي — طريق الإسكندرية مطروح",
+        fOrderTitle: "الطلب والحجز",
+        waText: "واتساب مباشر",
+        optsTitle: "الإضافات والأحجام والتنبيهات",
+        optsDefault: "إضافات متاحة: حليب شوفان/لوز (+35 EGP)، شوت إسبريسو (+30 EGP)، حجم كبير (+25 EGP). تنبيه: يُرجى إبلاغنا بأي حساسية غذائية.",
+        waOrder: "اطلب عبر واتساب",
+        close: "إغلاق",
+        copied: "تم نسخ رابط المنيو"
+      },
+      en: {
+        dir: "ltr",
+        brandSub: "Global Beverages & Kitchen • North Coast",
+        langBtn: "عربي",
+        print: "Print",
+        share: "Share",
+        heroTitle: '<span>Eng. Haven</span> Coastal Experience',
+        heroDesc: "Extensive menu featuring world coffee, matcha, global teas, mocktails, smoothies, coastal brunch, sandwiches, pasta, pizza, seafood, and desserts. Tap any item for add-ons.",
+        searchPh: "Search by name, origin, or ingredient (e.g. Vietnamese, Matcha, Seafood, Waffle)...",
+        all: "All",
+        stats: (n, c) => `Showing: ${n} items • Currency: ${c}`,
+        empty: "No matching items found.",
+        fHoursTitle: "Opening Hours",
+        fHoursVal: "Daily 8:00 AM – 2:00 AM (North Coast Season)",
+        fLocTitle: "Location",
+        fLocVal: "North Coast — Alexandria–Matrouh Rd",
+        fOrderTitle: "Order & Reservations",
+        waText: "Direct WhatsApp",
+        optsTitle: "Add-ons, Sizes & Allergens",
+        optsDefault: "Add-ons: Oat/Almond milk (+35 EGP), Extra shot (+30 EGP), Large size (+25 EGP). Please inform staff of allergies.",
+        waOrder: "Order on WhatsApp",
+        close: "Close",
+        copied: "Menu link copied"
+      }
+    };
+
+    const IMG = {
+      espresso: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=800&q=75",
+      cappuccino: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=75",
+      vietnamese: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=75",
+      turkish: "https://images.unsplash.com/photo-1610889556528-9a770e32642f?auto=format&fit=crop&w=800&q=75",
+      v60: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=75",
+      icedLatte: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=75",
+      matcha: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=75",
+      tea: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=75",
+      chai: "https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=800&q=75",
+      hotChoco: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&q=75",
+      mojito: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=75",
+      smoothie: "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=800&q=75",
+      shake: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=75",
+      juice: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=75",
+      brunch: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=800&q=75",
+      avocado: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=75",
+      croissant: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=75",
+      seafood: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=800&q=75",
+      pizza: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=75",
+      burger: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=75",
+      salad: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=75",
+      cheesecake: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=75",
+      tiramisu: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=75",
+      waffle: "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=800&q=75"
+    };
+
+    const MENU_DATA = [
+      {
+        id: "world-coffee",
+        title: { ar: "قهوة العالم والسبشيالتي", en: "World Coffee & Specialty" },
+        note: { ar: "تحميص مختص ووصفات دولية", en: "Specialty roasts & global classics" },
+        items: [
+          { name: { ar: "إسبريسو إيطالي", en: "Italian Espresso" }, origin: { ar: "إيطاليا", en: "Italy" }, egp: 75, tag: { ar: "كلاسيك", en: "Classic" }, desc: { ar: "استخلاص مركز بقوام كريمي.", en: "Concentrated shot with rich crema." }, img: IMG.espresso },
+          { name: { ar: "كابتشينو", en: "Cappuccino" }, origin: { ar: "إيطاليا", en: "Italy" }, egp: 115, tag: { ar: "الأكثر طلباً", en: "Bestseller" }, desc: { ar: "توازن حليب مخملي مع دبل شوت.", en: "Velvety microfoam over double espresso." }, img: IMG.cappuccino },
+          { name: { ar: "فلات وايت أسترالي", en: "Australian Flat White" }, origin: { ar: "أستراليا", en: "Australia" }, egp: 120, tag: { ar: "سبشيالتي", en: "Specialty" }, desc: { ar: "ريستريتو مزدوج مع حليب ناعم.", en: "Double ristretto with silky milk." }, img: IMG.cappuccino },
+          { name: { ar: "قهوة فيتنامية بالحليب المكثف", en: "Vietnamese Ca Phe Sua Da" }, origin: { ar: "فيتنام", en: "Vietnam" }, egp: 145, tag: { ar: "عالمي", en: "Global" }, desc: { ar: "قوية وغنية مع حليب مكثف وثلج.", en: "Bold drip coffee over sweetened condensed milk." }, img: IMG.vietnamese },
+          { name: { ar: "قهوة تركي / يوناني", en: "Turkish & Greek Coffee" }, origin: { ar: "الشرق / اليونان", en: "East / Greece" }, egp: 75, tag: { ar: "تراثي", en: "Heritage" }, desc: { ar: "تحضير بطيء مع رغوة كثيفة.", en: "Slow-brewed with dense foam." }, img: IMG.turkish },
+          { name: { ar: "V60 / كيميكس مقطر", en: "Pour Over V60 / Chemex" }, origin: { ar: "مختص", en: "Specialty" }, egp: 165, tag: { ar: "نخبة", en: "Reserve" }, desc: { ar: "تقطير يدوي يبرز الإيحاءات الفاكهية.", en: "Hand-poured highlighting floral & fruity notes." }, img: IMG.v60 },
+          { name: { ar: "أفوجاتو آيس كريم", en: "Affogato al Caffè" }, origin: { ar: "إيطاليا", en: "Italy" }, egp: 150, tag: { ar: "مميز", en: "Signature" }, desc: { ar: "إسبريسو ساخن يُسكب على آيس كريم فانيليا.", en: "Hot espresso poured over vanilla gelato." }, img: IMG.espresso },
+          { name: { ar: "آيس سبانش لاتيه", en: "Iced Spanish Latte" }, origin: { ar: "إسبانيا", en: "Spain" }, egp: 140, tag: { ar: "صيفي", en: "Summer" }, desc: { ar: "حلاوة متوازنة مع انتعاش الثلج.", en: "Creamy iced latte with balanced sweetness." }, img: IMG.icedLatte },
+          { name: { ar: "كولد برو 18 ساعة", en: "18h Cold Brew" }, origin: { ar: "أمريكي", en: "USA" }, egp: 155, tag: { ar: "منعش", en: "Refreshing" }, desc: { ar: "نقع بارد ناعم ومنخفض الحموضة.", en: "Smooth low-acidity cold steep." }, img: IMG.icedLatte }
+        ]
+      },
+      {
+        id: "matcha-tea",
+        title: { ar: "ماتشا، شاي عالمي ومشروبات دافئة", en: "Matcha, Global Tea & Hot Bar" },
+        note: { ar: "خيارات راقية بدون قهوة", en: "Refined caffeine & non-coffee picks" },
+        items: [
+          { name: { ar: "ماتشا لاتيه ياباني", en: "Ceremonial Matcha Latte" }, origin: { ar: "اليابان", en: "Japan" }, egp: 165, tag: { ar: "ترند", en: "Trending" }, desc: { ar: "ماتشا فاخرة مع حليب ساخن أو بارد.", en: "Grade-A matcha with hot or iced milk." }, img: IMG.matcha },
+          { name: { ar: "ستروبيري ماتشا لاتيه", en: "Strawberry Matcha Latte" }, origin: { ar: "اليابان", en: "Japan" }, egp: 180, tag: { ar: "مميز", en: "Signature" }, desc: { ar: "طبقات فراولة طبيعية مع ماتشا وحليب.", en: "Layered fresh strawberry, milk & matcha." }, img: IMG.matcha },
+          { name: { ar: "شاي مغربي بالنعناع", en: "Moroccan Mint Tea" }, origin: { ar: "المغرب", en: "Morocco" }, egp: 90, tag: { ar: "ساحلي", en: "Coastal" }, desc: { ar: "أوراق نعناع طازجة وشاي أخضر.", en: "Fresh mint leaves steeped with green tea." }, img: IMG.tea },
+          { name: { ar: "شاي كرك / ماسالا تشاي", en: "Masala Chai / Karak" }, origin: { ar: "الهند", en: "India" }, egp: 95, tag: { ar: "توابل", en: "Spiced" }, desc: { ar: "هيل، قرفة، زنجبيل، وحليب.", en: "Cardamom, cinnamon, ginger & milk." }, img: IMG.chai },
+          { name: { ar: "هوت شوكليت بلجيكي", en: "Belgian Hot Chocolate" }, origin: { ar: "بلجيكا", en: "Belgium" }, egp: 135, tag: { ar: "غني", en: "Rich" }, desc: { ar: "شوكولاتة داكنة بقوام كثيف.", en: "Thick dark chocolate drink." }, img: IMG.hotChoco },
+          { name: { ar: "أعشاب طبيعية (ينسون / كركديه)", en: "Herbal Infusions" }, origin: { ar: "طبيعي", en: "Botanical" }, egp: 75, tag: { ar: "خفيف", en: "Light" }, desc: { ar: "تهدئة طبيعية بدون كافيين.", en: "Caffeine-free soothing infusions." }, img: IMG.tea }
+        ]
+      },
+      {
+        id: "mocktails-smoothies",
+        title: { ar: "موكتيلات البحر، سموذي وعصائر", en: "Sea Mocktails, Smoothies & Juices" },
+        note: { ar: "إنتعاش كامل على الشاطئ", en: "Beachside hydration & fruit blends" },
+        items: [
+          { name: { ar: "بلو لاجون موهيتو", en: "Blue Lagoon Mojito" }, origin: { ar: "ساحلي", en: "Coastal" }, egp: 135, tag: { ar: "الأكثر طلباً", en: "Bestseller" }, desc: { ar: "صودا، نعناع، ليمون، وانتعاش بحري.", en: "Sparkling citrus, mint & blue curaçao notes." }, img: IMG.mojito },
+          { name: { ar: "موهيتو فراولة / خوخ", en: "Berry & Peach Mojito" }, origin: { ar: "عالمي", en: "Global" }, egp: 140, tag: { ar: "منعش", en: "Crisp" }, desc: { ar: "فوار ومنعش لأجواء الصيف.", en: "Effervescent fruit & mint cooler." }, img: IMG.mojito },
+          { name: { ar: "سموذي مانجو وأناناس", en: "Tropical Smoothie" }, origin: { ar: "استوائي", en: "Tropical" }, egp: 145, tag: { ar: "فريش", en: "Fresh" }, desc: { ar: "فواكه طبيعية مثلجة بدون سكر مضاف.", en: "Frozen mango & pineapple, no added sugar." }, img: IMG.smoothie },
+          { name: { ar: "ميلك شيك لوتس / أوريو", en: "Lotus & Oreo Shake" }, origin: { ar: "عالمي", en: "Global" }, egp: 155, tag: { ar: "محلى", en: "Indulgent" }, desc: { ar: "آيس كريم كثيف مع صوص فاخر.", en: "Thick ice-cream shake with gourmet sauce." }, img: IMG.shake },
+          { name: { ar: "عصائر فريش موسمية", en: "Fresh Pressed Juices" }, origin: { ar: "طبيعي", en: "Natural" }, egp: 110, tag: { ar: "صحي", en: "Healthy" }, desc: { ar: "برتقال، جوافة، رمان، أو ليمون نعناع.", en: "Orange, guava, pomegranate, or lemon mint." }, img: IMG.juice }
+        ]
+      },
+      {
+        id: "brunch-bakery",
+        title: { ar: "فطار الساحل والمخبوزات", en: "Coastal Brunch & Bakery" },
+        note: { ar: "يُقدم طازجاً صباحاً ومساءً", en: "Baked & plated fresh all day" },
+        items: [
+          { name: { ar: "بوكس فطار Eng. Haven", en: "Eng. Haven Brunch Platter" }, origin: { ar: "ساحلي", en: "Coastal" }, egp: 390, tag: { ar: "الأكثر طلباً", en: "Bestseller" }, desc: { ar: "بيض، أجبان فاخرة، أفوكادو، كرواسون، وخبز ساور دو.", en: "Eggs, artisanal cheeses, avocado, croissant & sourdough." }, img: IMG.brunch },
+          { name: { ar: "توست أفوكادو وبيض بوشيه", en: "Avocado Poached Eggs" }, origin: { ar: "أوروبي", en: "European" }, egp: 225, tag: { ar: "صحي", en: "Healthy" }, desc: { ar: "خبز محمص مع أفوكادو متبل وسمسم.", en: "Sourdough toast, smashed avocado & poached eggs." }, img: IMG.avocado },
+          { name: { ar: "كرواسون زبدة فرنسي", en: "French Butter Croissant" }, origin: { ar: "فرنسا", en: "France" }, egp: 105, tag: { ar: "مخبوزات", en: "Bakery" }, desc: { ar: "طبقات هشة ومقرمشة.", en: "Flaky laminated butter pastry." }, img: IMG.croissant }
+        ]
+      },
+      {
+        id: "mains-seafood-pizza",
+        title: { ar: "باستا، بيتزا، برجر وسي فود", en: "Pasta, Pizza, Burgers & Seafood" },
+        note: { ar: "أطباق رئيسية تناسب الجلسات", en: "Mains crafted for coastal dining" },
+        items: [
+          { name: { ar: "لينجويني جمبري وسي فود", en: "Seafood Linguine" }, origin: { ar: "متوسطي", en: "Mediterranean" }, egp: 360, tag: { ar: "مميز الساحل", en: "Coast Special" }, desc: { ar: "جمبري وكاليماري بصوص ثوم وزبدة وليمون.", en: "Shrimp & calamari in garlic lemon-butter sauce." }, img: IMG.seafood },
+          { name: { ar: "بيتزا ترافل ومشروم", en: "Truffle Mushroom Pizza" }, origin: { ar: "إيطاليا", en: "Italy" }, egp: 295, tag: { ar: "الأكثر طلباً", en: "Bestseller" }, desc: { ar: "عجينة مخمرة، موزاريلا، وزيت ترافل.", en: "Fermented dough, mozzarella & truffle oil." }, img: IMG.pizza },
+          { name: { ar: "برجر أنجوس مدخن", en: "Smoked Angus Burger" }, origin: { ar: "أمريكي", en: "USA" }, egp: 310, tag: { ar: "مشبع", en: "Hearty" }, desc: { ar: "لحم بقري مشوي مع شيدر وصوص خاص.", en: "Grilled Angus patty, aged cheddar & house sauce." }, img: IMG.burger },
+          { name: { ar: "سلطة بوراتا وريحان", en: "Burrata Caprese Salad" }, origin: { ar: "إيطاليا", en: "Italy" }, egp: 240, tag: { ar: "خفيف", en: "Light" }, desc: { ar: "جبنة بوراتا طازجة مع طماطم وريحان.", en: "Creamy burrata, heirloom tomatoes & basil." }, img: IMG.salad }
+        ]
+      },
+      {
+        id: "desserts",
+        title: { ar: "حلويات وكيكات عالمية", en: "Global Desserts & Patisserie" },
+        note: { ar: "ختام مثالي للجلسة", en: "Sweet finishes for every table" },
+        items: [
+          { name: { ar: "سان سيباستيان تشيز كيك", en: "San Sebastian Cheesecake" }, origin: { ar: "إسبانيا", en: "Spain" }, egp: 195, tag: { ar: "الأكثر طلباً", en: "Bestseller" }, desc: { ar: "قوام كريمي مع صوص شوكولاتة أو فستق.", en: "Burnt Basque style with chocolate or pistachio." }, img: IMG.cheesecake },
+          { name: { ar: "تيراميسو كلاسيك", en: "Classic Tiramisu" }, origin: { ar: "إيطاليا", en: "Italy" }, egp: 175, tag: { ar: "كلاسيك", en: "Classic" }, desc: { ar: "بسكويت مغموس بالإسبريسو وكريمة ماسكربوني.", en: "Espresso-soaked savoiardi & mascarpone." }, img: IMG.tiramisu },
+          { name: { ar: "وافل فواكه وشوكولاتة", en: "Belgian Waffle" }, origin: { ar: "بلجيكا", en: "Belgium" }, egp: 170, tag: { ar: "مفضل", en: "Favorite" }, desc: { ar: "وافل مقرمش مع فراولة وصوص شوكولاتة.", en: "Crispy waffle with berries & chocolate sauce." }, img: IMG.waffle }
+        ]
+      }
+    ];
+
+    function fmtPrice(egp) {
+      return currency === "EGP" ? `${egp} EGP` : `$${(egp / USD_RATE).toFixed(1)} USD`;
+    }
+
+    function applyStaticUI() {
+      const t = UI[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      document.getElementById("brandSub").textContent = t.brandSub;
+      document.getElementById("langBtn").textContent = t.langBtn;
+      document.getElementById("currencyBtn").textContent = currency;
+      document.getElementById("printBtn").textContent = t.print;
+      document.getElementById("shareBtn").textContent = t.share;
+      document.getElementById("heroTitle").innerHTML = t.heroTitle;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("searchInput").placeholder = t.searchPh;
+      document.getElementById("fHoursTitle").textContent = t.fHoursTitle;
+      document.getElementById("fHoursVal").textContent = t.fHoursVal;
+      document.getElementById("fLocTitle").textContent = t.fLocTitle;
+      document.getElementById("fLocVal").textContent = t.fLocVal;
+      document.getElementById("fOrderTitle").textContent = t.fOrderTitle;
+      document.getElementById("waLink").textContent = t.waText;
+      document.getElementById("waLink").href = `https://wa.me/${WA_NUMBER}`;
+    }
+
+    function toggleLang() { lang = lang === "ar" ? "en" : "ar"; applyStaticUI(); renderCats(); renderMenu(); }
+    function toggleCurrency() { currency = currency === "EGP" ? "USD" : "EGP"; applyStaticUI(); renderMenu(); }
+
+    function renderCats() {
+      const t = UI[lang];
+      const bar = document.getElementById("catsBar");
+      bar.innerHTML = `<button class="cat-btn ${activeCat === "all" ? "active" : ""}" onclick="setCat('all')">${t.all}</button>` +
+        MENU_DATA.map(s => `<button class="cat-btn ${activeCat === s.id ? "active" : ""}" onclick="setCat('${s.id}')">${s.title[lang]}</button>`).join("");
+    }
+
+    function setCat(id) { activeCat = id; renderCats(); renderMenu(); }
+
+    function openModal(secIdx, itemIdx) {
+      const item = MENU_DATA[secIdx].items[itemIdx];
+      const t = UI[lang];
+      document.getElementById("mImg").src = item.img || FALLBACK_IMG;
+      document.getElementById("mTitle").textContent = item.name[lang];
+      document.getElementById("mPrice").textContent = fmtPrice(item.egp);
+      document.getElementById("mDesc").textContent = item.desc[lang];
+      document.getElementById("mOpts").innerHTML = `<strong>${t.optsTitle}</strong>${t.optsDefault}`;
+      const waBtn = document.getElementById("mWaBtn");
+      waBtn.textContent = t.waOrder;
+      const msg = encodeURIComponent(`Hello Eng. Haven, I would like to order: ${item.name.en} (${fmtPrice(item.egp)})`);
+      waBtn.href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal(e) {
+      if (!e || e.target.id === "modalBackdrop") document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function renderMenu() {
+      const t = UI[lang];
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      let count = 0;
+
+      const html = MENU_DATA.map((s, si) => {
+        if (activeCat !== "all" && activeCat !== s.id) return "";
+        const items = s.items
+          .map((i, ii) => ({ i, ii }))
+          .filter(({ i }) => !q || `${i.name.ar} ${i.name.en} ${i.origin.ar} ${i.origin.en} ${i.desc.ar} ${i.desc.en}`.toLowerCase().includes(q));
+        if (!items.length) return "";
+        count += items.length;
+
+        return `
+          <section class="section" id="${s.id}">
+            <div class="section-head"><h3>${s.title[lang]}</h3><span>${s.note[lang]} • ${items.length}</span></div>
+            <div class="grid">
+              ${items.map(({ i, ii }) => `
+                <article class="item" onclick="openModal(${si},${ii})">
+                  <img class="thumb" src="${i.img}" alt="${i.name[lang]}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
+                  <div class="item-body">
+                    <div>
+                      <div class="item-top">
+                        <div class="item-title">${i.name[lang]}<span class="item-sub">${lang === "ar" ? i.name.en : i.name.ar}</span></div>
+                        <span class="price">${fmtPrice(i.egp)}</span>
+                      </div>
+                      <p class="desc">${i.desc[lang]}</p>
+                    </div>
+                    <div class="meta">
+                      <span class="tag">${i.tag[lang]}</span>
+                      <span class="origin">${i.origin[lang]}</span>
+                    </div>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </section>`;
+      }).join("");
+
+      document.getElementById("menuContainer").innerHTML = html || `<p style="text-align:center;color:var(--muted);padding:40px;">${t.empty}</p>`;
+      document.getElementById("statsText").textContent = t.stats(count, currency);
+    }
+
+    async function shareMenu() {
+      const url = window.location.href;
+      if (navigator.share) { try { await navigator.share({ title: "Eng. Haven — North Coast Menu", url }); return; } catch (_) {} }
+      navigator.clipboard?.writeText(url);
+      alert(UI[lang].copied);
+    }
+
+    applyStaticUI();
+    renderCats();
+    renderMenu();
+  </script>
+</body>
+</html>
